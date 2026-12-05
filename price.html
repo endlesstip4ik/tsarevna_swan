@@ -8,8 +8,12 @@
 
   <style>
     body {
+      display: flow-root;
+      min-height: 100vh;
       margin: 0;
-      background: #f5f1e8;
+      background:
+        linear-gradient(rgba(30, 29, 35, .08), rgba(30, 29, 35, .22)),
+        #f5f1e8 url("https://static.tildacdn.com/tild3235-6236-4264-b863-323063386336/photo_2025-12-17_16-.jpg") center 35% / cover no-repeat;
       color: #1e1d23;
       font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
     }
@@ -19,8 +23,11 @@
       width: min(42rem, calc(100% - 2rem));
       margin: clamp(1rem, 7vw, 5rem) auto;
       padding: clamp(1.25rem, 4vw, 3rem);
-      border: 1px solid #dfd3b8;
-      background: #fff;
+      border: 1px solid rgba(255, 255, 255, .76);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .82);
+      box-shadow: 0 16px 48px rgba(30, 29, 35, .18);
+      backdrop-filter: blur(7px);
     }
 
     h1 {
@@ -33,7 +40,7 @@
       padding: 1rem 1.25rem;
       border: 1px solid #dfd3b8;
       border-radius: 3px;
-      background: #f5f1e8;
+      background: rgba(245, 241, 232, .66);
     }
 
     #product-price p { margin: 0; }
@@ -75,7 +82,7 @@
       padding: .65rem .75rem;
       border: 1px solid #aa9e86;
       border-radius: 2px;
-      background: #fff;
+      background: rgba(255, 255, 255, .78);
       color: inherit;
       font: 400 1rem/1.5 "Segoe UI", Arial, sans-serif;
     }
