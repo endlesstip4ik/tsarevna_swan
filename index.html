@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Царевна Лебедь</title>
+    <link rel="shortcut icon" href="Frame_2_1.png" type="image/x-icon">
+</head>
+<body>
+    <style>
+  #csl-home {
+    --ink: #1e1d23;
+    --gold: #806117;
+    --muted: #59565c;
+    --line: #dfd3b8;
+    --cream: #f5f1e8;
+    --serif: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: #fff;
+    font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+  }
+  #csl-home *, #csl-home *::before, #csl-home *::after { box-sizing: border-box; }
+  #csl-home :is(h1, h2, h3, p, figure, blockquote, ul, dl, dd) { margin: 0; }
+  #csl-home :is(h1, h2, h3) { font-family: var(--serif); line-height: 1.09; }
+  #csl-home h1 { font-size: clamp(2.8rem, 6vw, 5rem); letter-spacing: -.05em; }
+  #csl-home h1 em { display: block; color: var(--gold); font-weight: 400; }
+  #csl-home h2 { font-size: clamp(2rem, 4.1vw, 3.65rem); letter-spacing: -.035em; }
+  #csl-home h3 { font-size: clamp(1.15rem, 2.1vw, 1.55rem); }
+  #csl-home p { color: var(--muted); }
+  #csl-home a { color: inherit; text-underline-offset: .22em; }
+  #csl-home img { display: block; max-width: 100%; }
+  #csl-home :focus-visible { outline: 2px solid #a7883d; outline-offset: 4px; }
+  #csl-home .csl-wrap { width: min(75rem, calc(100% - clamp(2rem, 8vw, 7rem))); margin-inline: auto; }
+  #csl-home .csl-section { padding-block: clamp(2.75rem, 7vw, 6rem); scroll-margin-top: 1rem; }
+  #csl-home .csl-cream { background: var(--cream); }
+  #csl-home .csl-title {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+    gap: .75rem 2rem; margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+  #csl-home .csl-title p { max-width: 42ch; }
+  #csl-home .csl-actions {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: .8rem; margin-top: 1.6rem;
+  }
+  #csl-home .csl-button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: .7rem 1.15rem; border: 1px solid var(--ink); border-radius: 2px;
+    color: #fff; background: var(--ink); text-align: center; text-decoration: none;
+    font: 600 .95rem/1.3 "Segoe UI", Arial, sans-serif; cursor: pointer;
+    transition: background-color .22s ease, border-color .22s ease;
+  }
+  #csl-home .csl-button:hover { background: #624b1c; border-color: #624b1c; }
+  #csl-home .csl-outline { color: var(--ink); background: transparent; border-color: #a98d4e; }
+  #csl-home .csl-outline:hover { background: #f4ebd7; }
+  #csl-home header { border-bottom: 1px solid var(--line); }
+  #csl-home .csl-header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.8rem;
+    padding-block: .55rem;
+  }
+  #csl-home .csl-brand {
+    display: flex; align-items: center; gap: .6rem; text-decoration: none;
+    font: 400 clamp(1.1rem, 2vw, 1.45rem)/1.2 var(--serif);
+  }
+  #csl-home .csl-brand img { width: clamp(3rem, 6vw, 5rem); height: auto; }
+  #csl-home nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+  #csl-home nav a { padding-block: .55rem; font-size: .93rem; text-decoration: none; }
+  #csl-home nav a:hover { color: var(--gold); text-decoration: underline; }
+  #csl-home header .csl-button { margin-left: auto; }
+  #csl-home .csl-hero, #csl-home .csl-split {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center; gap: clamp(1.75rem, 5vw, 4rem);
+  }
+  #csl-home .csl-hero { padding-block: clamp(1.8rem, 4vw, 3.5rem); }
+  #csl-home .csl-hero-copy::before {
+    content: ""; display: block; width: 3.5rem; height: 1px;
+    margin-bottom: 1rem; background: #ad914e;
+  }
+  #csl-home .csl-motto {
+    margin: .85rem 0 1.05rem; color: var(--gold);
+    font: italic clamp(1.28rem, 2.4vw, 2rem)/1.3 var(--serif);
+  }
+  #csl-home .csl-hero-copy > p:last-of-type { max-width: 45ch; }
+  #csl-home .csl-hero-photo { position: relative; background: var(--cream); }
+  #csl-home .csl-hero-photo img {
+    width: 100%; height: clamp(21rem, 34vw, 29rem); object-fit: cover; object-position: center 45%;
+  }
+  #csl-home .csl-hero-photo::after {
+    content: ""; position: absolute; inset: .6rem; border: 1px solid #d4b878; pointer-events: none;
+  }
+  #csl-home .csl-hero-photo figcaption {
+    position: absolute; bottom: 1rem; left: 1rem; z-index: 1;
+    padding: .52rem .75rem; color: #fff; background: var(--ink);
+    font: 400 .85rem/1.3 var(--serif); letter-spacing: .06em;
+  }
+  #csl-home .csl-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem);
+  }
+  #csl-home .csl-product { display: block; background: #fff; border: 1px solid var(--line); text-decoration: none; }
+  #csl-home .csl-product-photo { display: block; overflow: hidden; background: #ebe3d5; }
+  #csl-home .csl-product img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .42s ease; }
+  #csl-home .csl-product:hover img { transform: scale(1.045); }
+  #csl-home .csl-product-copy { padding: clamp(.75rem, 2vw, 1.25rem); }
+  #csl-home .csl-product-copy p { margin-top: .35rem; font-size: .94rem; }
+  #csl-home .csl-about img { width: 100%; max-height: 30rem; object-fit: cover; object-position: center 40%; }
+  #csl-home .csl-flow > * + * { margin-top: 1rem; }
+  #csl-home .csl-pair, #csl-home .csl-review-fields {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+  }
+  #csl-home .csl-card {
+    padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); background: #fff;
+  }
+  #csl-home .csl-card h3 { margin-bottom: .55rem; }
+  #csl-home .csl-amount { color: var(--gold); font: 400 clamp(1.4rem, 2.8vw, 2rem)/1.25 var(--serif); }
+  #csl-home .csl-laundry { background: var(--ink); color: #fff; }
+  #csl-home .csl-laundry p { color: #e7e0d5; max-width: 50ch; }
+  #csl-home .csl-laundry .csl-button { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  #csl-home .csl-laundry .csl-button:hover { background: #e7d8b5; border-color: #e7d8b5; }
+  #csl-home .csl-review {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+  }
+  #csl-home blockquote { font: italic clamp(1.18rem, 2.3vw, 1.55rem)/1.42 var(--serif); }
+  #csl-home .csl-review figcaption { padding-top: .75rem; border-top: 1px solid var(--line); }
+  #csl-home .csl-review small { display: block; color: var(--muted); }
+  #csl-home details { padding-block: .85rem; border-bottom: 1px solid var(--line); }
+  #csl-home summary { cursor: pointer; padding: .25rem 0; font-weight: 600; }
+  #csl-home details p { margin-top: .65rem; }
+  #csl-home details a { text-decoration: underline; }
+  #csl-home .csl-write { max-width: 42rem; margin-top: 1rem; }
+  #csl-home form { margin-top: .9rem; }
+  #csl-home label { display: block; }
+  #csl-home form > label { margin-top: .75rem; }
+  #csl-home :is(input, textarea) {
+    display: block; width: 100%; margin-top: .25rem; padding: .65rem .75rem;
+    border: 1px solid #a89c85; border-radius: 2px; background: #fff; color: var(--ink); font: inherit;
+  }
+  #csl-home textarea { resize: vertical; min-height: 7rem; }
+  #csl-home form .csl-button { margin-top: .85rem; }
+  #csl-home .csl-contacts { overflow-wrap: anywhere; }
+  #csl-home .csl-contacts div + div { margin-top: .8rem; }
+  #csl-home .csl-contacts dt { color: var(--muted); font-size: .9rem; }
+  #csl-home .csl-partners {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0;
+    gap: 1px; border: 1px solid var(--line); background: var(--line); list-style: none;
+  }
+  #csl-home .csl-partners li { display: grid; place-items: center; min-height: 6rem; padding: .65rem; background: #fff; }
+  #csl-home .csl-partners img { width: 100%; max-width: 8rem; height: 4rem; object-fit: contain; }
+  #csl-home .csl-docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+  #csl-home .csl-doc {
+    display: grid; gap: .55rem; padding: .6rem; background: #fff;
+    border: 1px solid var(--line); text-align: center; font-size: .93rem;
+  }
+  #csl-home .csl-doc img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #faf8f4; }
+  #csl-home .csl-doc:hover { border-color: var(--gold); }
+  #csl-home #faq .csl-split { align-items: start; }
+  @media (max-width: 940px) {
+    #csl-home nav { order: 1; width: 100%; }
+    #csl-home .csl-partners { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    #csl-home :is(.csl-hero, .csl-split, .csl-pair, .csl-review-fields) { grid-template-columns: minmax(0, 1fr); }
+    #csl-home .csl-hero-photo img { width: 100%; height: auto; object-fit: contain; }
+    #csl-home .csl-hero .csl-button { width: 100%; }
+    #csl-home :is(.csl-grid, .csl-docs) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #csl-home .csl-partners { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #csl-home .csl-partners li { min-height: 4.8rem; }
+  }
+  @media (max-width: 375px) {
+    #csl-home .csl-header { column-gap: .5rem; }
+    #csl-home .csl-brand { gap: .3rem; }
+    #csl-home header .csl-button { padding-inline: .55rem; }
+    #csl-home nav { column-gap: .7rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #csl-home .csl-hero-copy { animation: csl-enter .55s ease-out both; }
+    #csl-home .csl-hero-photo { animation: csl-enter .7s .08s ease-out both; }
+    @keyframes csl-enter {
+      from { opacity: .5; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #csl-home :is(.csl-button, .csl-product img) { transition: none; }
+    #csl-home .csl-product:hover img { transform: none; }
+  }
+</style>
+
+<div id="csl-home">
+  <header id="glavnaya">
+    <div class="csl-wrap csl-header">
+      <a class="csl-brand" href="#glavnaya">
+        <img src="https://static.tildacdn.com/tild6531-3962-4637-a539-613737363132/Frame_2_1.png" width="322" height="266" alt="">
+        <span>Царевна Лебедь</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#katalog">Каталог</a>
+        <a href="#proizvodstvo">О компании</a>
+        <a href="#dostavka">Доставка</a>
+        <a href="#stirka">Стирка</a>
+        <a href="#kontakty">Контакты</a>
+      </nav>
+      <a class="csl-button" href="price.html">Запросить прайс</a>
+    </div>
+  </header>
+
+  <section class="csl-wrap csl-hero" aria-labelledby="csl-title">
+    <div class="csl-hero-copy">
+      <h1 id="csl-title">Текстиль <em>для отелей</em></h1>
+      <p class="csl-motto">Сделано в сказке</p>
+      <p>Производим постельное бельё, полотенца, халаты, коврики и тапочки для гостиниц.</p>
+      <div class="csl-actions">
+        <a class="csl-button" href="katalog.html">Смотреть каталог</a>
+        <a class="csl-button csl-outline" href="price.html">Запросить прайс</a>
+      </div>
+    </div>
+    <figure class="csl-hero-photo">
+      <img src="https://static.tildacdn.com/tild3235-6236-4264-b863-323063386336/photo_2025-12-17_16-.jpg" width="1200" height="1600" alt="Девушка с белым одеялом среди подушек" fetchpriority="high">
+      <figcaption>С 2019 года</figcaption>
+    </figure>
+  </section>
+
+  <section id="katalog" class="csl-section csl-cream" aria-labelledby="csl-catalog">
+    <div class="csl-wrap">
+      <div class="csl-title"><h2 id="csl-catalog">Каталог текстиля</h2></div>
+      <div class="csl-grid">
+        <a class="csl-product" href="katalog.html">
+          <span class="csl-product-photo"><img src="https://static.tildacdn.com/tild6165-6463-4363-b632-343339633132/photo_2025-12-17_16-.jpg" alt="" loading="lazy"></span>
+          <div class="csl-product-copy"><h3>Постельное бельё</h3><p>Бязь и страйп-сатин</p></div>
+        </a>
+        <a class="csl-product" href="katalog.html">
+          <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor3064-3036-4365-b232-323262653961/5808d00ce8752fdcf9ba6e304f1783fb.jpg" alt="" loading="lazy"></span>
+          <div class="csl-product-copy"><h3>Полотенца</h3><p>Махра с бордюром</p></div>
+        </a>
+        <a class="csl-product" href="katalog.html">
+          <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor6537-3932-4131-b566-336630653963/3380a1febe8fd2e2b7cab367ba210175.jpg" alt="" loading="lazy"></span>
+          <div class="csl-product-copy"><h3>Халаты</h3><p>Махровые, вафельные и велюровые</p></div>
+        </a>
+        <a class="csl-product" href="katalog.html">
+          <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor6631-3337-4833-b236-623230356461/21eb6ad919737aca63f6a4966e724caa.jpg" alt="" loading="lazy"></span>
+          <div class="csl-product-copy"><h3>Коврики</h3><p>Хлопковые, для ванной</p></div>
+        </a>
+        <a class="csl-product" href="katalog.html">
+          <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor3762-3231-4631-b338-313463353866/654a815da11d4e71997bc2042ad64028.jpg" alt="" loading="lazy"></span>
+          <div class="csl-product-copy"><h3>Тапочки</h3><p>С открытым и закрытым мысом</p></div>
+        </a>
+      </div>
+      <div class="csl-actions"><a class="csl-button" href="katalog.html">Весь каталог</a></div>
+    </div>
+  </section>
+
+  <section id="proizvodstvo" class="csl-section" aria-labelledby="csl-about-title">
+    <div class="csl-wrap csl-split csl-about">
+      <div class="csl-flow">
+        <h2 id="csl-about-title">Своё производство</h2>
+        <p>Шьём текстиль в России с 2019 года. Работаем с отелями напрямую и принимаем заказы любого объёма, от небольшой партии до поставки для сети гостиниц.</p>
+        <p>Создаём рабочие места для женщин в исправительном учреждении.</p>
+      </div>
+      <img src="https://static.tildacdn.com/tild3834-3462-4464-b264-376230653131/photo_2025-12-17_16-.jpg" width="973" height="1200" alt="Девушка держит белую подушку" loading="lazy">
+    </div>
+  </section>
+
+  <section id="dostavka" class="csl-section csl-cream" aria-labelledby="csl-delivery">
+    <div class="csl-wrap">
+      <div class="csl-title">
+        <h2 id="csl-delivery">Доставка по России</h2>
+        <p>Отправляем заказы несколько раз в неделю и сообщаем трек-номер для отслеживания.</p>
+      </div>
+      <div class="csl-pair">
+        <div class="csl-card"><h3>По Москве</h3><div class="csl-amount">Бесплатно от 150 000 ₽</div></div>
+        <div class="csl-card"><h3>По России</h3><div class="csl-amount">Бесплатно от 80 000 ₽</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stirka" class="csl-section csl-laundry" aria-labelledby="csl-laundry-title">
+    <div class="csl-wrap csl-flow">
+      <h2 id="csl-laundry-title">Услуги стирки</h2>
+      <p>Стираем постельное бельё и махровые полотенца для гостиниц.</p>
+      <div class="csl-actions"><a class="csl-button" href="stirka.html">Цены и заявка на стирку</a></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="csl-section" aria-labelledby="csl-reviews-title">
+    <div class="csl-wrap">
+      <div class="csl-title"><h2 id="csl-reviews-title">Отзывы клиентов</h2></div>
+      <div class="csl-pair">
+        <figure class="csl-card csl-review">
+          <blockquote>«Ткани плотные, приятные на ощупь, швы аккуратные. После множества стирок вид как новый».</blockquote>
+          <figcaption><strong>Екатерина Смирнова</strong><small>Директор отеля</small></figcaption>
+        </figure>
+        <figure class="csl-card csl-review">
+          <blockquote>«Поставки всегда вовремя, доставка организована безупречно».</blockquote>
+          <figcaption><strong>Виталий Петров</strong><small>Директор отеля</small></figcaption>
+        </figure>
+      </div>
+      <details id="write-review" class="csl-write">
+        <summary>Оставить отзыв</summary>
+        <p id="csl-review-note">Кнопка подготовит письмо. Нажмите «Отправить» в почтовом приложении.</p>
+        <form id="csl-review-form" action="mailto:carevnabedlinen@gmail.com" method="post" enctype="text/plain" aria-describedby="csl-review-note">
+          <div class="csl-review-fields">
+            <label>Ваше имя <input name="name" autocomplete="name" maxlength="70" required></label>
+            <label>Гостиница или компания <input name="company" autocomplete="organization" maxlength="100"></label>
+          </div>
+          <label>Отзыв <textarea name="review" rows="4" maxlength="700" required></textarea></label>
+          <button class="csl-button" type="submit">Открыть письмо с отзывом</button>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <section id="faq" class="csl-section csl-cream" aria-labelledby="csl-faq-title">
+    <div class="csl-wrap csl-split">
+      <h2 id="csl-faq-title">Частые вопросы</h2>
+      <div>
+        <details>
+          <summary>Как получить оптовый прайс?</summary>
+          <p>Перейдите на <a href="price.html">страницу прайса</a> или <a href="mailto:carevnabedlinen@gmail.com">напишите нам</a>. Для расчёта укажите изделия, размеры и количество.</p>
+        </details>
+        <details>
+          <summary>Можно ли заказать небольшую партию?</summary>
+          <p>Да, отшиваем небольшие партии и принимаем крупные заказы.</p>
+        </details>
+        <details>
+          <summary>Как ухаживать за гостиничным бельём?</summary>
+          <p>Режим стирки зависит от ткани. Перед заказом уточните у нас рекомендации по уходу за выбранными изделиями.</p>
+        </details>
+        <details>
+          <summary>Как узнать срок поставки?</summary>
+          <p>Согласуем срок при оформлении заказа. После отправки пришлём данные для отслеживания.</p>
+        </details>
+        <details>
+          <summary>Как заказать стирку?</summary>
+          <p>Выберите тариф на <a href="stirka.html">странице стирки</a> и укажите в заказе тип текстиля и объём партии.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakty" class="csl-section" aria-labelledby="csl-contacts-title">
+    <div class="csl-wrap csl-split">
+      <div class="csl-flow">
+        <h2 id="csl-contacts-title">Свяжитесь с нами</h2>
+        <p>Поможем подобрать ткань, размеры и количество изделий для вашего отеля.</p>
+        <div class="csl-actions"><a class="csl-button" href="price.html">Оставить заявку</a></div>
+      </div>
+      <dl class="csl-contacts">
+        <div><dt>Телефон</dt><dd><a href="tel:+79933680168">+7 (993) 368-01-68</a></dd></div>
+        <div><dt>Почта</dt><dd><a href="mailto:carevnabedlinen@gmail.com">carevnabedlinen@gmail.com</a></dd></div>
+        <div><dt>Адрес производства</dt><dd>Москва, Производственная улица, вл. 15</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="clients" class="csl-section csl-cream" aria-labelledby="csl-partners-title">
+    <div class="csl-wrap">
+      <div class="csl-title"><h2 id="csl-partners-title">Наши клиенты и партнёры</h2></div>
+      <ul class="csl-partners">
+        <li><img src="https://static.tildacdn.com/tild3633-3034-4365-a564-383566346562/20.jpg" alt="Логотип партнёра 1" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild3666-3436-4462-b139-636634626333/21.jpg" alt="Логотип партнёра 2" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild3533-3037-4231-b839-316335636436/blob.png" alt="Логотип партнёра 3" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild6338-6531-4835-a230-623761643566/blob.png" alt="Логотип партнёра 4" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild6431-6366-4164-a531-636132646363/15.jpg" alt="Логотип партнёра 5" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild3062-6239-4362-b763-623033656262/18.jpg" alt="Логотип партнёра 6" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild3662-3730-4633-a662-393362393633/17.jpg" alt="Логотип партнёра 7" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild3430-6635-4031-b432-393564623566/blob.png" alt="Логотип партнёра 8" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild6636-3561-4063-b933-353636343036/16.jpg" alt="Логотип партнёра 9" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild6437-6330-4239-a266-373735663239/blob.png" alt="Логотип партнёра 10" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild3561-6131-4536-a562-396532663631/blob.png" alt="Логотип партнёра 11" loading="lazy"></li>
+        <li><img src="https://static.tildacdn.com/tild6235-3564-4634-a331-636436353931/blob.png" alt="Логотип партнёра 12" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certificates" class="csl-section" aria-labelledby="csl-cert-title">
+    <div class="csl-wrap">
+      <div class="csl-title"><h2 id="csl-cert-title">Сертификаты соответствия</h2></div>
+      <div class="csl-docs">
+        <a class="csl-doc" href="https://static.tildacdn.com/tild6132-3661-4733-b330-666365313833/Screenshot_2025-12-0.png" target="_blank" rel="noopener">
+          <img src="https://static.tildacdn.com/tild6132-3661-4733-b330-666365313833/Screenshot_2025-12-0.png" alt="" loading="lazy">
+          <span>Открыть документ 1</span>
+        </a>
+        <a class="csl-doc" href="https://static.tildacdn.com/tild3033-6432-4764-a337-623232323237/Screenshot_2025-12-0.png" target="_blank" rel="noopener">
+          <img src="https://static.tildacdn.com/tild3033-6432-4764-a337-623232323237/Screenshot_2025-12-0.png" alt="" loading="lazy">
+          <span>Открыть документ 2</span>
+        </a>
+        <a class="csl-doc" href="https://static.tildacdn.com/tild3865-3230-4533-b839-383661343839/Screenshot_2025-12-0.png" target="_blank" rel="noopener">
+          <img src="https://static.tildacdn.com/tild3865-3230-4533-b839-383661343839/Screenshot_2025-12-0.png" alt="" loading="lazy">
+          <span>Открыть документ 3</span>
+        </a>
+        <a class="csl-doc" href="https://static.tildacdn.com/tild3138-3235-4430-b536-383131316462/Screenshot_2025-12-0.png" target="_blank" rel="noopener">
+          <img src="https://static.tildacdn.com/tild3138-3235-4430-b536-383131316462/Screenshot_2025-12-0.png" alt="" loading="lazy">
+          <span>Открыть документ 4</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+<style>
+  #csl-home .csl-section > .csl-wrap.csl-reveal { animation: none; }
+
+  #csl-home #katalog .csl-product-photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  #csl-home #katalog .csl-product-photo::after {
+    content: "";
+    position: absolute;
+    inset: .4rem;
+    z-index: 1;
+    border: 2px solid #b0914f;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #csl-home #katalog .csl-product:focus-visible .csl-product-photo::after {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #csl-home #katalog .csl-product-photo:hover::after { opacity: 1; }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    #csl-home .csl-scroll-in {
+      transition: opacity .48s ease-out, transform .68s cubic-bezier(.22, 1, .36, 1);
+      transition-delay: var(--csl-reveal-delay, 0ms);
+    }
+
+    #csl-home .csl-scroll-pending:not(:focus-within) {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    #csl-home .csl-scroll-in:focus-within { transition: none; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #csl-home #katalog .csl-product-photo > img {
+      transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    #csl-home #katalog .csl-product-photo::after { transition: opacity .26s ease; }
+    #csl-home #katalog .csl-product-photo:hover > img { transform: scale(1.055); }
+  }
+</style>
+
+<script>
+  (() => {
+    const page = document.getElementById('csl-home');
+    if (!page || !('IntersectionObserver' in window) ||
+        !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+    const targets = page.querySelectorAll([
+      '.csl-section :is(.csl-title, .csl-product, .csl-card, .csl-flow, .csl-write, .csl-partners, .csl-doc)',
+      '#katalog .csl-actions',
+      '#proizvodstvo .csl-about > img',
+      '#faq :is(h2, details)',
+      '#kontakty .csl-contacts',
+    ].join(', '));
+
+    const viewportBottom = document.documentElement.clientHeight;
+    const pending = Array.from(targets).filter(
+      (target) => target.getBoundingClientRect().top >= viewportBottom
+    );
+
+    const reveal = new IntersectionObserver((entries, observer) => {
+      let delay = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const target = entry.target;
+        target.style.setProperty('--csl-reveal-delay', delay + 'ms');
+        target.classList.remove('csl-scroll-pending');
+        observer.unobserve(target);
+        delay = Math.min(delay + 55, 165);
+      }
+    }, { rootMargin: '0px 0px 12px 0px' });
+
+    pending.forEach((target) => {
+      target.classList.add('csl-scroll-in', 'csl-scroll-pending');
+      reveal.observe(target);
+    });
+  })();
+</script>
+
+<script>
+  (() => {
+    const form = document.getElementById('csl-review-form');
+    if (!form) return;
+
+    form.addEventListener('input', (event) => {
+      if (event.target.required) event.target.setCustomValidity('');
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name').trim();
+      const company = data.get('company').trim();
+      const review = data.get('review').trim();
+
+      if (!name) form.elements.namedItem('name').setCustomValidity('Введите ваше имя.');
+      if (!review) form.elements.namedItem('review').setCustomValidity('Напишите отзыв.');
+      if (!form.reportValidity()) return;
+
+      const subject = encodeURIComponent('Отзыв о компании «Царевна Лебедь»');
+      const lines = ['Имя: ' + name];
+      if (company) lines.push('Гостиница или компания: ' + company);
+      lines.push('', 'Отзыв:', review);
+      const body = encodeURIComponent(lines.join('\r\n'));
+      window.location.href = form.getAttribute('action') + '?subject=' + subject + '&body=' + body;
+    });
+  })();
+</script>
+</body>
+</html>

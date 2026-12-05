@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запросить прайс | Царевна Лебедь</title>
+  <link rel="icon" href="Frame_2_1.png" type="image/png">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f5f1e8;
+      color: #1e1d23;
+      font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      box-sizing: border-box;
+      width: min(42rem, calc(100% - 2rem));
+      margin: clamp(1rem, 7vw, 5rem) auto;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      border: 1px solid #dfd3b8;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 1.25rem 0 .75rem;
+      font: 700 clamp(2rem, 5vw, 3.25rem)/1.1 Georgia, "Times New Roman", serif;
+    }
+
+    #product-price {
+      margin-block: 1.25rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #dfd3b8;
+      border-radius: 3px;
+      background: #f5f1e8;
+    }
+
+    #product-price p { margin: 0; }
+    #product-price .product-price-amount {
+      margin-top: .4rem;
+      color: #806117;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    #wholesale-heading {
+      margin: 1.75rem 0 .75rem;
+      font: 700 1.5rem/1.2 Georgia, "Times New Roman", serif;
+    }
+
+    p { color: #59565c; }
+    a { color: inherit; text-underline-offset: .22em; }
+
+    :is(a, button, input, textarea):focus-visible {
+      outline: 2px solid #a7883d;
+      outline-offset: 3px;
+    }
+
+    fieldset {
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    label, .phone-row { display: grid; gap: .35rem; }
+    label { font-weight: 600; }
+
+    input, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: .65rem .75rem;
+      border: 1px solid #aa9e86;
+      border-radius: 2px;
+      background: #fff;
+      color: inherit;
+      font: 400 1rem/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    textarea { resize: vertical; }
+    .phone-field { position: relative; }
+
+    .phone-code {
+      position: absolute;
+      inset: 0 auto 0 .75rem;
+      display: flex;
+      align-items: center;
+      font-weight: 400;
+      pointer-events: none;
+    }
+
+    .phone-field input { padding-left: 2.5rem; }
+
+    .button {
+      justify-self: start;
+      min-height: 48px;
+      padding: .5rem 1rem;
+      border: 0;
+      border-radius: 2px;
+      background: #1e1d23;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .button:hover { background: #624b1c; }
+    .button:disabled { cursor: wait; opacity: .7; }
+    #request-status:empty { margin: 0; }
+    #request-status[data-error] { color: #922424; }
+  </style>
+</head>
+<body>
+  <main id="request-price">
+    <a id="price-back" href="index.html">← На главную</a>
+    <h1 id="price-heading">Запросить оптовый прайс</h1>
+
+    <div id="product-price" hidden>
+      <p id="price-product-name"></p>
+      <p class="product-price-amount" id="price-product-amount"></p>
+    </div>
+
+    <h2 id="wholesale-heading" hidden>Запросить оптовый прайс</h2>
+
+    <p id="request-local-setup" hidden>
+      Для отправки заявки запустите <strong>start-site.cmd</strong> из папки сайта.
+      Если он уже запущен, <a id="request-local-link" href="http://127.0.0.1:8000/price.html">откройте форму через сервер</a>.
+    </p>
+
+    <form id="price-form" action="/api/zayavki" method="post">
+      <fieldset>
+        <label>
+          Ваше имя
+          <input name="name" autocomplete="name" placeholder="Анна Петрова"
+            maxlength="100" required>
+        </label>
+
+        <div class="phone-row">
+          <label for="request-phone">Ваш телефон</label>
+          <span class="phone-field">
+            <span id="request-phone-code" class="phone-code">+7</span>
+            <input id="request-phone" type="tel" name="phone" autocomplete="tel-national"
+              aria-describedby="request-phone-code" placeholder="(999) 123-45-67" required>
+          </span>
+        </div>
+
+        <label>
+          Что хотите заказать или спросить?
+          <textarea name="message" rows="4" maxlength="1500"
+            placeholder="Например, нужен прайс на постельное бельё для 30 номеров."
+            required></textarea>
+        </label>
+
+        <button class="button" type="submit">Отправить заявку</button>
+      </fieldset>
+      <p id="request-status" role="status"></p>
+    </form>
+
+    <p><a href="mailto:carevnabedlinen@gmail.com">carevnabedlinen@gmail.com</a></p>
+  </main>
+
+  <script src="catalog-data.js"></script>
+  <script>
+    const form = document.querySelector("#price-form");
+    const fields = form.querySelector("fieldset");
+    const phone = form.elements.namedItem("phone");
+    const requestStatus = document.querySelector("#request-status");
+    const openedFromFile = location.protocol === "file:";
+    const startSiteMessage = "Запустите сайт через start-site.cmd и оставьте окно запуска открытым.";
+    const responseMessages = {
+      400: "Проверьте имя, телефон и текст заявки.",
+      404: startSiteMessage,
+      405: startSiteMessage,
+      501: startSiteMessage,
+      503: "Запустите start-site.cmd и подключите бота Telegram для получения заявок."
+    };
+
+    function showRequestError(message) {
+      requestStatus.setAttribute("data-error", "");
+      requestStatus.textContent = message;
+    }
+
+    const productId = new URLSearchParams(location.search).get("product");
+    const product = productId && typeof catalogData !== "undefined" && catalogData.getProduct(productId);
+    if (product) {
+      document.title = "Прайс | " + product.title;
+      document.querySelector("#price-heading").textContent = "Прайс на товар";
+      document.querySelector("#price-product-name").textContent = product.title;
+      document.querySelector("#price-product-amount").textContent = catalogData.formatPrice(product.price);
+      document.querySelector("#product-price").hidden = false;
+      document.querySelector("#wholesale-heading").hidden = false;
+
+      const back = document.querySelector("#price-back");
+      back.href = "product.html?id=" + product.id;
+      back.textContent = "Вернуться к товару";
+    }
+
+    if (openedFromFile) {
+      form.hidden = true;
+      document.querySelector("#request-local-setup").hidden = false;
+      if (product) {
+        const serverLink = document.querySelector("#request-local-link");
+        serverLink.href += "?product=" + product.id;
+      }
+    }
+
+    function formatPhone(digits) {
+      if (!digits) return "";
+
+      const area = digits.slice(0, 3);
+      const first = digits.slice(3, 6);
+      const second = digits.slice(6, 8);
+      const last = digits.slice(8, 10);
+      let formatted = "(" + area;
+
+      if (first) formatted += ") " + first;
+      if (second) formatted += "-" + second;
+      if (last) formatted += "-" + last;
+
+      return formatted;
+    }
+
+    phone.addEventListener("input", () => {
+      const value = phone.value;
+      const digits = value.replace(/\D/g, "");
+      const hasCode = value.trimStart().startsWith("+7") ||
+        (digits.length === 11 && /^[78]/.test(digits));
+      const prefixLength = hasCode ? 1 : 0;
+      const number = digits.slice(prefixLength, prefixLength + 10);
+      const digitsBeforeCaret = value.slice(0, phone.selectionStart).replace(/\D/g, "").length;
+      const formatted = formatPhone(number);
+      const caretDigit = Math.min(digitsBeforeCaret - prefixLength, number.length) - 1;
+      const position = Array.from(formatted.matchAll(/\d/g))[caretDigit];
+      const caret = position ? position.index + 1 : 0;
+
+      phone.value = formatted;
+      phone.setSelectionRange(caret, caret);
+      phone.setCustomValidity("");
+    });
+
+    phone.addEventListener("keydown", (event) => {
+      const caret = phone.selectionStart;
+      if (event.key === "Delete" && caret === phone.selectionEnd) {
+        const distance = phone.value.slice(caret).search(/\d/);
+        if (distance > 0) phone.setSelectionRange(caret + distance, caret + distance);
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (openedFromFile || fields.disabled) return;
+
+      const name = form.elements.namedItem("name");
+      const message = form.elements.namedItem("message");
+      name.value = name.value.trim();
+      message.value = message.value.trim();
+
+      const digits = phone.value.replace(/\D/g, "");
+      phone.setCustomValidity(digits.length === 10 ? "" : "Введите 10 цифр после +7.");
+      if (!form.reportValidity()) return;
+
+      requestStatus.removeAttribute("data-error");
+      fields.disabled = true;
+      requestStatus.textContent = "Отправляем заявку…";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: name.value,
+            phone: "+7" + digits,
+            message: message.value
+          })
+        });
+
+        if (response.status !== 201) {
+          const result = await response.json().catch(() => null);
+          const message = typeof result?.message === "string" && result.message;
+          showRequestError(message || responseMessages[response.status] || "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам на почту.");
+          return;
+        }
+
+        form.reset();
+        requestStatus.textContent = "Спасибо! Мы получили вашу заявку и свяжемся с вами по телефону.";
+      } catch {
+        showRequestError("Сервер сайта не ответил. " + startSiteMessage);
+      } finally {
+        fields.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

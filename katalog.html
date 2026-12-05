@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог</title>
+  <link rel="shortcut icon" href="Frame_2_1.png" type="image/x-icon">
+</head>
+<body>
+  <style>
+  #csl-catalog-page {
+    --ink: #1e1d23;
+    --muted: #59565c;
+    --gold: #806117;
+    --line: #dfd3b8;
+    --cream: #f5f1e8;
+    padding: clamp(2.5rem, 6vw, 5.5rem) 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+  }
+  #csl-catalog-page .csl-shell {
+    width: min(75rem, calc(100% - clamp(2rem, 8vw, 7rem)));
+    margin-inline: auto;
+  }
+  #csl-catalog-page .csl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+  #csl-catalog-page h1,
+  #csl-catalog-page h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #csl-catalog-page h1 {
+    font-size: clamp(2.1rem, 5vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  #csl-catalog-page .csl-brand {
+    margin: 0 0 .55rem;
+    color: var(--gold);
+  }
+  #csl-catalog-page .csl-quote,
+  #csl-catalog-page .csl-filters button,
+  #csl-catalog-page .csl-search,
+  #csl-catalog-page .csl-sort {
+    box-sizing: border-box;
+    min-height: 44px;
+    border: 1px solid #a99566;
+    border-radius: 3px;
+    padding: .55rem .85rem;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+  }
+  #csl-catalog-page .csl-quote {
+    display: inline-flex;
+    align-items: center;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+  }
+  #csl-catalog-page .csl-quote:hover { background: #624b1c; }
+  #csl-catalog-page .csl-filters,
+  #csl-catalog-page .csl-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-bottom: .75rem;
+  }
+  #csl-catalog-page .csl-filters button { cursor: pointer; }
+  #csl-catalog-page .csl-filters button:hover { border-color: var(--gold); }
+  #csl-catalog-page .csl-filters button[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+  #csl-catalog-page .csl-search { flex: 1 1 16rem; min-width: 0; }
+  #csl-catalog-page .csl-sort { max-width: 100%; }
+  #csl-catalog-page .csl-status {
+    display: block;
+    min-height: 1.5em;
+    margin: .25rem 0 .9rem;
+    color: var(--muted);
+  }
+  #csl-catalog-page .csl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.85rem, 2vw, 1.5rem);
+  }
+  #csl-catalog-page .csl-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  #csl-catalog-page .csl-card[hidden] { display: none; }
+  #csl-catalog-page .csl-photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #ebe3d5;
+  }
+  #csl-catalog-page .csl-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #csl-catalog-page .csl-photo::after {
+    content: "";
+    position: absolute;
+    inset: .4rem;
+    border: 2px solid #b0914f;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #csl-catalog-page .csl-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .75rem;
+    padding: clamp(.8rem, 2vw, 1.2rem);
+  }
+  #csl-catalog-page .csl-copy h2 {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.3;
+  }
+  #csl-catalog-page .csl-price {
+    margin: auto 0 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  #csl-catalog-page .csl-more {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  #csl-catalog-page :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  #csl-catalog-page .csl-card:focus-visible .csl-photo::after { opacity: 1; }
+
+  @media (max-width: 860px) {
+    #csl-catalog-page .csl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 500px) {
+    #csl-catalog-page .csl-grid { grid-template-columns: 1fr; }
+    #csl-catalog-page .csl-sort { flex: 1 1 100%; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #csl-catalog-page .csl-photo:hover::after { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #csl-catalog-page .csl-in-view { animation: csl-catalog-rise .55s ease-out; }
+    @keyframes csl-catalog-rise {
+      from { opacity: .65; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #csl-catalog-page .csl-photo img { transition: transform .45s ease; }
+    #csl-catalog-page .csl-photo::after { transition: opacity .24s ease; }
+    #csl-catalog-page .csl-photo:hover img { transform: scale(1.045); }
+  }
+</style>
+
+<style>
+  #csl-catalog-back {
+    padding: 1rem 0;
+    background: #f5f1e8;
+  }
+
+  #csl-catalog-back .csl-back-wrap {
+    width: min(75rem, calc(100% - clamp(2rem, 8vw, 7rem)));
+    margin-inline: auto;
+  }
+
+  #csl-catalog-back .csl-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: .55rem 1rem;
+    border: 1px solid #1e1d23;
+    border-radius: 3px;
+    background: #1e1d23;
+    color: #fff;
+    font: 600 16px/1.3 "Segoe UI", Arial, sans-serif;
+    text-decoration: none;
+  }
+
+  #csl-catalog-back .csl-back-link:hover {
+    background: #624b1c;
+    border-color: #624b1c;
+  }
+
+  #csl-catalog-back .csl-back-link:focus-visible {
+    outline: 2px solid #806117;
+    outline-offset: 3px;
+  }
+</style>
+
+<div id="csl-catalog-back">
+  <div class="csl-back-wrap">
+    <a class="csl-back-link" href="index.html">
+      <span aria-hidden="true">←</span>
+      На главную
+    </a>
+  </div>
+</div>
+
+
+<section id="csl-catalog-page" lang="ru" aria-labelledby="csl-catalog-heading">
+  <div class="csl-shell">
+    <header class="csl-head">
+      <div>
+        <p class="csl-brand">Царевна Лебедь</p>
+        <h1 id="csl-catalog-heading">Каталог текстиля для отелей</h1>
+      </div>
+      <a class="csl-quote" href="price.html">Запросить прайс</a>
+    </header>
+
+    <div class="csl-filters" role="group" aria-label="Категории товаров">
+      <button type="button" data-filter="all" aria-pressed="true">Все товары</button>
+      <button type="button" data-filter="bele" aria-pressed="false">Постельное бельё</button>
+      <button type="button" data-filter="polotentsa" aria-pressed="false">Полотенца</button>
+      <button type="button" data-filter="halaty" aria-pressed="false">Халаты</button>
+      <button type="button" data-filter="kovriki" aria-pressed="false">Коврики</button>
+      <button type="button" data-filter="tapochki" aria-pressed="false">Тапочки</button>
+    </div>
+    <div class="csl-fields">
+      <input class="csl-search" type="search" placeholder="Название или размер" aria-label="Поиск по каталогу">
+      <select class="csl-sort" aria-label="Сортировка товаров">
+        <option value="default">По умолчанию</option>
+        <option value="asc">Сначала дешевле</option>
+        <option value="desc">Сначала дороже</option>
+      </select>
+    </div>
+
+    <output class="csl-status" aria-live="polite"></output>
+    <div class="csl-grid"></div>
+    <noscript>
+      <p><a href="katalog.html">Открыть каталог товаров</a></p>
+    </noscript>
+  </div>
+
+  <template class="csl-template">
+    <a class="csl-card">
+      <div class="csl-photo"><img alt="" loading="lazy" decoding="async"></div>
+      <div class="csl-copy">
+        <h2></h2>
+        <p class="csl-price"></p>
+        <span class="csl-more" aria-hidden="true">Подробнее</span>
+      </div>
+    </a>
+  </template>
+</section>
+
+<script src="catalog-data.js"></script>
+<script>
+(() => {
+  const root = document.getElementById("csl-catalog-page");
+  if (!root) return;
+
+  const grid = root.querySelector(".csl-grid");
+  const search = root.querySelector(".csl-search");
+  const sort = root.querySelector(".csl-sort");
+  const status = root.querySelector(".csl-status");
+  const template = root.querySelector(".csl-template");
+  const filters = [...root.querySelectorAll("[data-filter]")];
+  const labels = Object.fromEntries(
+    filters.map(button => [button.dataset.filter, button.textContent.trim()])
+  );
+  let category = "all";
+
+  function normalize(value) {
+    return value.toLowerCase()
+      .replace(/ё/g, "е")
+      .replace(/бязи/g, "бязь")
+      .replace(/простынь/g, "простыня")
+      .replace(/(\d)\s*[xх×]\s*(?=\d)/g, "$1×");
+  }
+
+  const items = catalogData.products.map(({ category: group, title, price, id, image }) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.href = "product.html?id=" + id;
+    card.querySelector("img").src = image;
+    card.querySelector("h2").textContent = title;
+    card.querySelector(".csl-price").textContent = catalogData.formatPrice(price);
+    const keywords = normalize(title + " " + labels[group]);
+    return { card, group, price, keywords };
+  });
+
+  function filterItems() {
+    const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const item of items) {
+      const matchesGroup = category === "all" || item.group === category;
+      const matchesSearch = words.every(word => item.keywords.includes(word));
+      item.card.hidden = !(matchesGroup && matchesSearch);
+      if (!item.card.hidden) count++;
+    }
+    status.textContent = count ? "Товаров: " + count : "По вашему запросу ничего не найдено.";
+  }
+
+  function sortItems() {
+    const ordered = [...items];
+    if (sort.value === "asc") ordered.sort((a, b) => a.price - b.price);
+    if (sort.value === "desc") ordered.sort((a, b) => b.price - a.price);
+    grid.append(...ordered.map(item => item.card));
+  }
+
+  function readCategory() {
+    const hash = window.location.hash.slice(1);
+    category = Object.prototype.hasOwnProperty.call(labels, hash) ? hash : "all";
+    for (const button of filters) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+    }
+    filterItems();
+  }
+
+  for (const button of filters) {
+    button.addEventListener("click", () => {
+      const next = button.dataset.filter;
+      const url = new URL(window.location.href);
+      url.hash = next === "all" ? "" : next;
+      window.history.replaceState(window.history.state, "", url);
+      readCategory();
+    });
+  }
+  search.addEventListener("input", filterItems);
+  sort.addEventListener("change", sortItems);
+  window.addEventListener("hashchange", readCategory);
+  sortItems();
+  readCategory();
+
+  if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("csl-in-view");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .12 });
+    for (const item of items) observer.observe(item.card);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>прайс</title>
+    <link rel="shortcut icon" href="Frame_2_1.png" type="image/x-icon">
+</head>
+<body>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap');
+
+#lb-page {
+  --ink: #142443;
+  --muted: #4c5e77;
+  --blue: #254fc4;
+  --line: #d7e2f3;
+  --pale: #f2f6fd;
+  background: #f8faff;
+  color: var(--ink);
+  font: 400 16px/1.55 'Golos Text', system-ui, sans-serif;
+}
+#lb-page, #lb-page * { box-sizing: border-box; }
+#lb-page .lb-wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+#lb-page h1, #lb-page h2, #lb-page h3, #lb-page p, #lb-page figure, #lb-page dl, #lb-page dd { margin: 0; }
+#lb-page a { color: inherit; text-decoration: none; }
+#lb-page a:focus-visible { outline: 3px solid #78a3ff; outline-offset: 4px; }
+#lb-page section[id] { scroll-margin-top: 20px; }
+
+#lb-page .lb-header { background: #fff; border-bottom: 1px solid var(--line); }
+#lb-page .lb-top {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 22px; min-height: 76px;
+}
+#lb-page .lb-brand, #lb-page .lb-nav, #lb-page .lb-actions {
+  display: flex; align-items: center; gap: 12px;
+}
+#lb-page .lb-brand { justify-self: start; font-size: 19px; font-weight: 800; }
+#lb-page .lb-mark {
+  display: grid; place-items: center; position: relative;
+  width: 39px; height: 39px; border-radius: 13px; background: #e8efff; color: var(--blue);
+}
+#lb-page .lb-mark::before {
+  content: ''; width: 18px; height: 21px; border: 2px solid; border-radius: 4px;
+}
+#lb-page .lb-mark::after {
+  content: ''; position: absolute; top: 16px; width: 8px; height: 8px;
+  border: 2px solid; border-radius: 50%;
+}
+#lb-page .lb-nav { gap: 25px; color: var(--muted); font-weight: 500; }
+#lb-page .lb-nav a { padding-block: 8px; }
+#lb-page .lb-nav a:hover { color: var(--blue); }
+#lb-page .lb-phone { justify-self: end; color: var(--blue); font-weight: 700; white-space: nowrap; }
+
+#lb-page .lb-hero {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  gap: clamp(26px, 5vw, 74px); padding-block: clamp(32px, 5vw, 68px);
+}
+#lb-page .lb-city {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+}
+#lb-page .lb-city::before {
+  content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--blue);
+  box-shadow: 0 0 0 4px #e1ebff;
+}
+#lb-page h1 {
+  margin: 18px 0; font-size: clamp(40px, 5.5vw, 76px);
+  font-weight: 800; line-height: 1.01; letter-spacing: -.065em;
+}
+#lb-page h1 span { display: block; color: var(--blue); }
+#lb-page .lb-intro { max-width: 39ch; color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); }
+#lb-page .lb-actions { flex-wrap: wrap; margin-top: 26px; }
+#lb-page .lb-btn {
+  display: inline-flex; min-height: 50px; align-items: center; justify-content: center;
+  padding: 10px 22px; border: 1px solid transparent; border-radius: 12px; font-weight: 700;
+  background: var(--blue); color: #fff;
+}
+#lb-page .lb-btn:hover { background: #183da8; }
+#lb-page .lb-outline { background: transparent; border-color: var(--line); color: var(--blue); }
+#lb-page .lb-outline:hover { background: #e8efff; }
+#lb-page .lb-photo {
+  position: relative; overflow: hidden; min-height: 320px; aspect-ratio: 1.15;
+  border-radius: 26px; background: #ebe4db;
+}
+#lb-page .lb-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%;
+}
+#lb-page .lb-tag {
+  position: absolute; left: 16px; bottom: 16px; display: grid; gap: 2px;
+  padding: 12px 17px; border-radius: 13px; background: #fff; color: var(--muted); font-size: 13px;
+}
+#lb-page .lb-tag strong { color: var(--ink); font-size: 22px; line-height: 1.15; }
+
+#lb-page .lb-section { padding-block: clamp(42px, 6vw, 80px); }
+#lb-page .lb-prices { background: #fff; border-block: 1px solid var(--line); }
+#lb-page h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; letter-spacing: -.05em; line-height: 1.08; }
+#lb-page h3 { font-size: 20px; font-weight: 700; line-height: 1.22; }
+#lb-page .lb-sub { margin-top: 10px; color: var(--muted); }
+#lb-page .lb-grid, #lb-page .lb-care { display: grid; gap: 16px; margin-top: 25px; }
+#lb-page .lb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#lb-page .lb-card { padding: clamp(18px, 2.6vw, 28px); border: 1px solid var(--line); border-radius: 19px; background: var(--pale); }
+#lb-page .lb-card dl { margin-top: 16px; }
+#lb-page .lb-rate {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; padding-block: 11px; border-top: 1px solid var(--line);
+}
+#lb-page .lb-rate:last-child { padding-bottom: 0; }
+#lb-page .lb-rate dt { color: var(--muted); }
+#lb-page .lb-rate dd { color: var(--blue); font-size: clamp(19px, 2.2vw, 28px); font-weight: 800; white-space: nowrap; }
+#lb-page .lb-rate small { font-size: .62em; font-weight: 600; }
+#lb-page .lb-note { margin-top: 18px; color: var(--muted); }
+#lb-page .lb-note a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+#lb-page .lb-care { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#lb-page .lb-care article { padding: 18px 0 0; border-top: 2px solid var(--line); }
+#lb-page .lb-care p { margin-top: 8px; color: var(--muted); }
+
+#lb-page .lb-order { padding-bottom: clamp(34px, 5vw, 68px); }
+#lb-page .lb-contact {
+  display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 28px;
+  padding: clamp(24px, 5vw, 56px); border-radius: 26px; background: #142d66; color: #fff;
+}
+#lb-page .lb-contact p { max-width: 44ch; margin-top: 12px; color: #dce7ff; }
+#lb-page .lb-contact .lb-btn { background: #fff; color: #142d66; }
+#lb-page .lb-contact .lb-btn:hover { background: #dce7ff; }
+#lb-page .lb-contact .lb-form { display: none; }
+body:has(#rec1810010201 form) #lb-page .lb-contact .lb-form { display: inline-flex; }
+body:has(#lb-page) #rec1810010201 :is(.t-title, .t-descr, .t-input, .t-submit) {
+  font-family: 'Golos Text', system-ui, sans-serif;
+}
+body:has(#lb-page) #rec1810010201 .t-submit { background: #254fc4; color: #fff; border-radius: 12px; }
+#lb-page .lb-address {
+  display: grid; gap: 3px; padding-left: 24px; border-left: 1px solid #5d74a4;
+  font-style: normal; overflow-wrap: anywhere;
+}
+#lb-page .lb-address span { color: #dce7ff; font-size: 13px; }
+#lb-page .lb-address span + a { margin-bottom: 12px; }
+#lb-page .lb-address a { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #lb-page .lb-photo img { transition: transform .5s ease; }
+  #lb-page .lb-photo:hover img { transform: scale(1.035); }
+}
+@media (max-width: 760px) {
+  #lb-page .lb-wrap { width: calc(100% - 32px); }
+  #lb-page .lb-top { grid-template-columns: 1fr auto; gap: 5px 10px; padding-top: 10px; }
+  #lb-page .lb-nav { grid-area: 2 / 1 / 3 / -1; gap: 20px; }
+  #lb-page .lb-brand { font-size: 16px; }
+  #lb-page .lb-phone { font-size: 14px; }
+  #lb-page .lb-hero, #lb-page .lb-grid, #lb-page .lb-care, #lb-page .lb-contact { grid-template-columns: 1fr; }
+  #lb-page .lb-photo { min-height: 0; aspect-ratio: 1.23; border-radius: 19px; }
+  #lb-page .lb-address { padding: 17px 0 0; border: 0; border-top: 1px solid #5d74a4; }
+}
+</style>
+
+<style>
+#lb-back-home {
+  width: min(1180px, calc(100% - 32px));
+  margin: 16px auto;
+}
+
+#lb-back-home .lb-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #254fc4;
+  color: #fff;
+  font: 700 16px/1.4 'Golos Text', system-ui, sans-serif;
+  text-decoration: none;
+}
+
+#lb-back-home .lb-home-link:hover {
+  background: #183da8;
+}
+
+#lb-back-home .lb-home-link:focus-visible {
+  outline: 2px solid #254fc4;
+  outline-offset: 4px;
+}
+</style>
+
+<div id="lb-back-home">
+  <a class="lb-home-link" href="index.html">
+    <span aria-hidden="true">←</span> На главную
+  </a>
+</div>
+
+<div id="lb-page" lang="ru">
+  <header class="lb-header">
+    <div class="lb-wrap lb-top">
+      <a class="lb-brand" href="#lb-page"><span class="lb-mark" aria-hidden="true"></span>Прачечная</a>
+      <nav class="lb-nav" aria-label="Разделы страницы">
+        <a href="#lb-prices">Цены</a>
+        <a href="#lb-care">Услуги</a>
+        <a href="#lb-order">Контакты</a>
+      </nav>
+      <a class="lb-phone" href="tel:+79933680168">+7 993 368-01-68</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="lb-wrap lb-hero" aria-labelledby="lb-title">
+      <div>
+        <p class="lb-city">Москва</p>
+        <h1 id="lb-title">Стирка белья <span>и полотенец</span></h1>
+        <p class="lb-intro">Стираем, сушим и гладим постельное бельё и махровые полотенца. Принимаем поштучно и по весу.</p>
+        <div class="lb-actions">
+          <a class="lb-btn" href="#lb-order">Заказать стирку</a>
+          <a class="lb-btn lb-outline" href="#lb-prices">Посмотреть цены</a>
+        </div>
+      </div>
+      <figure class="lb-photo">
+        <img src="https://static.tildacdn.com/tild6139-6663-4238-b935-313163326137/5440436517412212453.jpg"
+             width="1000" height="1493" alt="Белое бельё в плетёной корзине" fetchpriority="high">
+        <figcaption class="lb-tag"><span>Бельё по весу</span><strong>от 80 ₽/кг</strong></figcaption>
+      </figure>
+    </section>
+
+    <section id="lb-prices" class="lb-section lb-prices">
+      <div class="lb-wrap">
+        <h2>Цены на стирку</h2>
+        <p class="lb-sub">В стоимость входят стирка, сушка и глажка.</p>
+        <div class="lb-grid">
+          <article class="lb-card">
+            <h3>Постельное бельё</h3>
+            <dl>
+              <div class="lb-rate"><dt>За комплект</dt><dd>500 ₽</dd></div>
+              <div class="lb-rate"><dt>По весу</dt><dd>80 ₽ <small>/ кг</small></dd></div>
+            </dl>
+          </article>
+          <article class="lb-card">
+            <h3>Махровые полотенца</h3>
+            <dl>
+              <div class="lb-rate"><dt>За полотенце</dt><dd>200 ₽</dd></div>
+              <div class="lb-rate"><dt>По весу</dt><dd>95 ₽ <small>/ кг</small></dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="lb-note">Сдаёте много белья? <a href="#lb-order">Уточните условия для больших объёмов</a>.</p>
+      </div>
+    </section>
+
+    <section id="lb-care" class="lb-wrap lb-section">
+      <h2>Как ухаживаем за тканями</h2>
+      <div class="lb-care">
+        <article><h3>Подбираем режим</h3><p>Учитываем тип ткани и выбираем подходящую температуру.</p></article>
+        <article><h3>Стираем бережно</h3><p>Используем гипоаллергенные моющие средства.</p></article>
+        <article><h3>Сушим и гладим</h3><p>Обрабатываем бельё на профессиональном оборудовании.</p></article>
+      </div>
+    </section>
+
+    <section id="lb-order" class="lb-wrap lb-order">
+      <div class="lb-contact">
+        <div>
+          <h2>Заказать стирку</h2>
+          <p>Расскажите, какие вещи хотите сдать. Уточним стоимость и когда можно привезти бельё.</p>
+          <div class="lb-actions">
+            <a class="lb-btn" href="tel:+79933680168">Позвонить</a>
+            <a class="lb-btn lb-form" href="#rec1810010201">Оставить заявку</a>
+          </div>
+        </div>
+        <address class="lb-address">
+          <span>Электронная почта</span>
+          <a href="mailto:carevnabedlinen@gmail.com">carevnabedlinen@gmail.com</a>
+          <span>Адрес</span>
+          <a href="https://yandex.ru/maps/-/CXgvMH~S" target="_blank" rel="noopener noreferrer">Москва, ПСолнцевский проспект, 6 ↗</a>
+        </address>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

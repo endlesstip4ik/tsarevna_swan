@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Товар | Царевна Лебедь</title>
+  <link rel="icon" href="Frame_2_1.png" type="image/png">
+  <style>
+    body {
+      margin: 0;
+      background: #f5f1e8;
+      color: #1e1d23;
+      font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      width: min(72rem, calc(100% - 2rem));
+      margin-inline: auto;
+      padding-block: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    nav { margin-bottom: 1rem; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid #806117; outline-offset: 4px; }
+
+    .product-card:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      border: 1px solid #dfd3b8;
+      border-radius: 3px;
+      background: #fff;
+    }
+
+    .product-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #ebe3d5;
+    }
+
+    .product-copy { padding: clamp(1.25rem, 4vw, 3rem); }
+    .product-category { margin: 0 0 .65rem; color: #806117; }
+
+    h1 {
+      margin: 0;
+      font: 700 clamp(1.75rem, 4vw, 3rem)/1.13 Georgia, "Times New Roman", serif;
+      overflow-wrap: anywhere;
+    }
+
+    .product-specs {
+      margin: 1.25rem 0 0;
+      padding: 1rem 0 0 1.25rem;
+      border-top: 1px solid #dfd3b8;
+      color: #59565c;
+    }
+
+    .product-specs li + li { margin-top: .35rem; }
+
+    .price-link {
+      display: inline-flex;
+      align-items: center;
+      box-sizing: border-box;
+      min-height: 48px;
+      margin-top: 1.5rem;
+      border-radius: 3px;
+      padding: .6rem 1rem;
+      background: #1e1d23;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .price-link:hover { background: #624b1c; }
+
+    @media (max-width: 720px) {
+      .product-card:not([hidden]) { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Навигация по каталогу">
+      <a id="product-back" href="katalog.html">В каталог</a>
+    </nav>
+
+    <article id="product-card" class="product-card" aria-labelledby="product-title" hidden>
+      <img id="product-photo" class="product-photo" alt="">
+      <div class="product-copy">
+        <p id="product-category" class="product-category"></p>
+        <h1 id="product-title"></h1>
+        <ul id="product-specs" class="product-specs" aria-label="Характеристики" hidden></ul>
+        <a id="product-price-link" class="price-link" href="price.html">Посмотреть прайс</a>
+      </div>
+    </article>
+
+    <h1 id="product-missing" hidden>Товар не найден</h1>
+    <noscript><p>Включите JavaScript, чтобы открыть карточку товара.</p></noscript>
+  </main>
+
+  <script src="catalog-data.js"></script>
+  <script>
+    (() => {
+      const id = new URLSearchParams(location.search).get("id");
+      const product = catalogData.getProduct(id);
+
+      if (!product) {
+        document.querySelector("#product-missing").hidden = false;
+        return;
+      }
+
+      const [name, ...specs] = product.title.split(", ");
+      document.title = product.title + " | Царевна Лебедь";
+      document.querySelector("#product-title").textContent = name;
+      document.querySelector("#product-category").textContent = catalogData.categories[product.category];
+      document.querySelector("#product-back").href = "katalog.html#" + product.category;
+      document.querySelector("#product-price-link").href = "price.html?product=" + product.id;
+
+      const photo = document.querySelector("#product-photo");
+      photo.src = product.image;
+      photo.alt = name;
+
+      const specList = document.querySelector("#product-specs");
+      for (const spec of specs) {
+        const item = document.createElement("li");
+        item.textContent = spec;
+        specList.append(item);
+      }
+      specList.hidden = specs.length === 0;
+      document.querySelector("#product-card").hidden = false;
+    })();
+  </script>
+</body>
+</html>
