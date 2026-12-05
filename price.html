@@ -130,7 +130,7 @@
       Если он уже запущен, <a id="request-local-link" href="http://127.0.0.1:8000/price.html">откройте форму через сервер</a>.
     </p>
 
-    <form id="price-form" action="/api/zayavki" method="post">
+    <form id="price-form" action="/api/zayavki" data-public-endpoint="" method="post">
       <fieldset>
         <label>
           Ваше имя
@@ -169,13 +169,17 @@
     const phone = form.elements.namedItem("phone");
     const requestStatus = document.querySelector("#request-status");
     const openedFromFile = location.protocol === "file:";
+    const runningLocally = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+    const endpoint = runningLocally ? form.action : form.dataset.publicEndpoint;
     const startSiteMessage = "Запустите сайт через start-site.cmd и оставьте окно запуска открытым.";
+    const unavailableMessage = "Приём заявок на опубликованном сайте пока недоступен. Напишите нам на почту.";
+    const serverMessage = runningLocally ? startSiteMessage : unavailableMessage;
     const responseMessages = {
       400: "Проверьте имя, телефон и текст заявки.",
-      404: startSiteMessage,
-      405: startSiteMessage,
-      501: startSiteMessage,
-      503: "Запустите start-site.cmd и подключите бота Telegram для получения заявок."
+      404: serverMessage,
+      405: serverMessage,
+      501: serverMessage,
+      503: runningLocally ? "Запустите start-site.cmd и подключите бота Telegram для получения заявок." : unavailableMessage
     };
 
     function showRequestError(message) {
@@ -205,6 +209,8 @@
         const serverLink = document.querySelector("#request-local-link");
         serverLink.href += "?product=" + product.id;
       }
+    } else if (!endpoint) {
+      showRequestError(unavailableMessage);
     }
 
     function formatPhone(digits) {
@@ -251,7 +257,7 @@
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (openedFromFile || fields.disabled) return;
+      if (openedFromFile || fields.disabled || !endpoint) return;
 
       const name = form.elements.namedItem("name");
       const message = form.elements.namedItem("message");
@@ -267,7 +273,7 @@
       requestStatus.textContent = "Отправляем заявку…";
 
       try {
-        const response = await fetch(form.action, {
+        const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -287,7 +293,7 @@
         form.reset();
         requestStatus.textContent = "Спасибо! Мы получили вашу заявку и свяжемся с вами по телефону.";
       } catch {
-        showRequestError("Сервер сайта не ответил. " + startSiteMessage);
+        showRequestError(runningLocally ? "Сервер сайта не ответил. " + startSiteMessage : unavailableMessage);
       } finally {
         fields.disabled = false;
       }
