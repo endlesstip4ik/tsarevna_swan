@@ -121,6 +121,7 @@
     <div id="product-price" hidden>
       <p id="price-product-name"></p>
       <p class="product-price-amount" id="price-product-amount"></p>
+      <p>Ориентировочная цена с учётом скидки 15%.</p>
     </div>
 
     <h2 id="wholesale-heading" hidden>Запросить оптовый прайс</h2>
@@ -193,7 +194,7 @@
       document.title = "Прайс | " + product.title;
       document.querySelector("#price-heading").textContent = "Прайс на товар";
       document.querySelector("#price-product-name").textContent = product.title;
-      document.querySelector("#price-product-amount").textContent = catalogData.formatPrice(product.price);
+      document.querySelector("#price-product-amount").textContent = catalogData.formatPrice(product.price, product.unit);
       document.querySelector("#product-price").hidden = false;
       document.querySelector("#wholesale-heading").hidden = false;
 

@@ -25,14 +25,15 @@
 
     .product-card:not([hidden]) {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
       border: 1px solid #dfd3b8;
       border-radius: 3px;
       background: #fff;
     }
 
-    .product-photo {
+    .product-card.has-photo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .product-photo:not([hidden]) {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -75,7 +76,7 @@
     .price-link:hover { background: #624b1c; }
 
     @media (max-width: 720px) {
-      .product-card:not([hidden]) { grid-template-columns: 1fr; }
+      .product-card.has-photo { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -86,7 +87,7 @@
     </nav>
 
     <article id="product-card" class="product-card" aria-labelledby="product-title" hidden>
-      <img id="product-photo" class="product-photo" alt="">
+      <img id="product-photo" class="product-photo" alt="" hidden>
       <div class="product-copy">
         <p id="product-category" class="product-category"></p>
         <h1 id="product-title"></h1>
@@ -110,25 +111,29 @@
         return;
       }
 
-      const [name, ...specs] = product.title.split(", ");
+      const card = document.querySelector("#product-card");
       document.title = product.title + " | Царевна Лебедь";
-      document.querySelector("#product-title").textContent = name;
+      document.querySelector("#product-title").textContent = product.name;
       document.querySelector("#product-category").textContent = catalogData.categories[product.category];
       document.querySelector("#product-back").href = "katalog.html#" + product.category;
       document.querySelector("#product-price-link").href = "price.html?product=" + product.id;
 
-      const photo = document.querySelector("#product-photo");
-      photo.src = product.image;
-      photo.alt = name;
+      if (product.image) {
+        const photo = document.querySelector("#product-photo");
+        photo.src = product.image;
+        photo.alt = product.name;
+        photo.hidden = false;
+        card.classList.add("has-photo");
+      }
 
       const specList = document.querySelector("#product-specs");
-      for (const spec of specs) {
+      for (const spec of ["Размер " + product.size, ...product.specs]) {
         const item = document.createElement("li");
         item.textContent = spec;
         specList.append(item);
       }
-      specList.hidden = specs.length === 0;
-      document.querySelector("#product-card").hidden = false;
+      specList.hidden = false;
+      card.hidden = false;
     })();
   </script>
 </body>

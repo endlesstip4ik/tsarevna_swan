@@ -93,7 +93,7 @@
     font: 400 .85rem/1.3 var(--serif); letter-spacing: .06em;
   }
   #csl-home .csl-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem);
   }
   #csl-home .csl-product { display: block; background: #fff; border: 1px solid var(--line); text-decoration: none; }
   #csl-home .csl-product-photo { display: block; overflow: hidden; background: #ebe3d5; }
@@ -148,12 +148,13 @@
   #csl-home #faq .csl-split { align-items: start; }
   @media (max-width: 940px) {
     #csl-home nav { order: 1; width: 100%; }
+    #csl-home .csl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 700px) {
     #csl-home :is(.csl-hero, .csl-split, .csl-pair, .csl-review-fields) { grid-template-columns: minmax(0, 1fr); }
     #csl-home .csl-hero-photo img { width: 100%; height: auto; object-fit: contain; }
     #csl-home .csl-hero .csl-button { width: 100%; }
-    #csl-home :is(.csl-grid, .csl-docs) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #csl-home .csl-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 375px) {
     #csl-home .csl-header { column-gap: .5rem; }
@@ -213,25 +214,21 @@
     <div class="csl-wrap">
       <div class="csl-title"><h2 id="csl-catalog">Каталог текстиля</h2></div>
       <div class="csl-grid">
-        <a class="csl-product" href="katalog.html">
+        <a class="csl-product" href="katalog.html#bele">
           <span class="csl-product-photo"><img src="https://static.tildacdn.com/tild6165-6463-4363-b632-343339633132/photo_2025-12-17_16-.jpg" alt="" loading="lazy"></span>
-          <div class="csl-product-copy"><h3>Постельное бельё</h3><p>Бязь и страйп-сатин</p></div>
+          <div class="csl-product-copy"><h3>Постельное бельё</h3><p>Белый сатин, 100% хлопок</p></div>
         </a>
-        <a class="csl-product" href="katalog.html">
+        <a class="csl-product" href="katalog.html#mahra">
           <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor3064-3036-4365-b232-323262653961/5808d00ce8752fdcf9ba6e304f1783fb.jpg" alt="" loading="lazy"></span>
-          <div class="csl-product-copy"><h3>Полотенца</h3><p>Махра с бордюром</p></div>
+          <div class="csl-product-copy"><h3>Махровые изделия</h3><p>Полотенца, халаты и коврики</p></div>
         </a>
-        <a class="csl-product" href="katalog.html">
-          <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor6537-3932-4131-b566-336630653963/3380a1febe8fd2e2b7cab367ba210175.jpg" alt="" loading="lazy"></span>
-          <div class="csl-product-copy"><h3>Халаты</h3><p>Махровые, вафельные и велюровые</p></div>
+        <a class="csl-product" href="katalog.html#spalnye">
+          <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor3131-6465-4439-b565-333963306266/3f00686b7e3e7e92af9a6e19a72ca581.jpg" alt="" loading="lazy"></span>
+          <div class="csl-product-copy"><h3>Подушки, одеяла и защитные чехлы</h3><p>Полиэфирный наполнитель, непромокаемые наматрасники</p></div>
         </a>
-        <a class="csl-product" href="katalog.html">
-          <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor6631-3337-4833-b236-623230356461/21eb6ad919737aca63f6a4966e724caa.jpg" alt="" loading="lazy"></span>
-          <div class="csl-product-copy"><h3>Коврики</h3><p>Хлопковые, для ванной</p></div>
-        </a>
-        <a class="csl-product" href="katalog.html">
+        <a class="csl-product" href="katalog.html#tapochki">
           <span class="csl-product-photo"><img src="https://static.tildacdn.com/stor3762-3231-4631-b338-313463353866/654a815da11d4e71997bc2042ad64028.jpg" alt="" loading="lazy"></span>
-          <div class="csl-product-copy"><h3>Тапочки</h3><p>С открытым и закрытым мысом</p></div>
+          <div class="csl-product-copy"><h3>Одноразовые махровые тапочки</h3><p>В индивидуальной упаковке</p></div>
         </a>
       </div>
       <div class="csl-actions"><a class="csl-button" href="katalog.html">Весь каталог</a></div>
