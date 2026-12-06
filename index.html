@@ -138,13 +138,7 @@
   #csl-home .csl-contacts { overflow-wrap: anywhere; }
   #csl-home .csl-contacts div + div { margin-top: .8rem; }
   #csl-home .csl-contacts dt { color: var(--muted); font-size: .9rem; }
-  #csl-home .csl-partners {
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0;
-    gap: 1px; border: 1px solid var(--line); background: var(--line); list-style: none;
-  }
-  #csl-home .csl-partners li { display: grid; place-items: center; min-height: 6rem; padding: .65rem; background: #fff; }
-  #csl-home .csl-partners img { width: 100%; max-width: 8rem; height: 4rem; object-fit: contain; }
-  #csl-home .csl-docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+  #csl-home .csl-docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .85rem; }
   #csl-home .csl-doc {
     display: grid; gap: .55rem; padding: .6rem; background: #fff;
     border: 1px solid var(--line); text-align: center; font-size: .93rem;
@@ -154,15 +148,12 @@
   #csl-home #faq .csl-split { align-items: start; }
   @media (max-width: 940px) {
     #csl-home nav { order: 1; width: 100%; }
-    #csl-home .csl-partners { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (max-width: 700px) {
     #csl-home :is(.csl-hero, .csl-split, .csl-pair, .csl-review-fields) { grid-template-columns: minmax(0, 1fr); }
     #csl-home .csl-hero-photo img { width: 100%; height: auto; object-fit: contain; }
     #csl-home .csl-hero .csl-button { width: 100%; }
     #csl-home :is(.csl-grid, .csl-docs) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #csl-home .csl-partners { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    #csl-home .csl-partners li { min-height: 4.8rem; }
   }
   @media (max-width: 375px) {
     #csl-home .csl-header { column-gap: .5rem; }
@@ -350,29 +341,9 @@
     </div>
   </section>
 
-  <section id="clients" class="csl-section csl-cream" aria-labelledby="csl-partners-title">
-    <div class="csl-wrap">
-      <div class="csl-title"><h2 id="csl-partners-title">Наши клиенты и партнёры</h2></div>
-      <ul class="csl-partners">
-        <li><img src="https://static.tildacdn.com/tild3633-3034-4365-a564-383566346562/20.jpg" alt="Логотип партнёра 1" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild3666-3436-4462-b139-636634626333/21.jpg" alt="Логотип партнёра 2" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild3533-3037-4231-b839-316335636436/blob.png" alt="Логотип партнёра 3" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild6338-6531-4835-a230-623761643566/blob.png" alt="Логотип партнёра 4" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild6431-6366-4164-a531-636132646363/15.jpg" alt="Логотип партнёра 5" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild3062-6239-4362-b763-623033656262/18.jpg" alt="Логотип партнёра 6" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild3662-3730-4633-a662-393362393633/17.jpg" alt="Логотип партнёра 7" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild3430-6635-4031-b432-393564623566/blob.png" alt="Логотип партнёра 8" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild6636-3561-4063-b933-353636343036/16.jpg" alt="Логотип партнёра 9" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild6437-6330-4239-a266-373735663239/blob.png" alt="Логотип партнёра 10" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild3561-6131-4536-a562-396532663631/blob.png" alt="Логотип партнёра 11" loading="lazy"></li>
-        <li><img src="https://static.tildacdn.com/tild6235-3564-4634-a331-636436353931/blob.png" alt="Логотип партнёра 12" loading="lazy"></li>
-      </ul>
-    </div>
-  </section>
-
   <section id="certificates" class="csl-section" aria-labelledby="csl-cert-title">
     <div class="csl-wrap">
-      <div class="csl-title"><h2 id="csl-cert-title">Сертификаты соответствия</h2></div>
+      <div class="csl-title"><h2 id="csl-cert-title">Сертификаты и свидетельства</h2></div>
       <div class="csl-docs">
         <a class="csl-doc" href="https://static.tildacdn.com/tild6132-3661-4733-b330-666365313833/Screenshot_2025-12-0.png" target="_blank" rel="noopener">
           <img src="https://static.tildacdn.com/tild6132-3661-4733-b330-666365313833/Screenshot_2025-12-0.png" alt="" loading="lazy">
@@ -389,6 +360,10 @@
         <a class="csl-doc" href="https://static.tildacdn.com/tild3138-3235-4430-b536-383131316462/Screenshot_2025-12-0.png" target="_blank" rel="noopener">
           <img src="https://static.tildacdn.com/tild3138-3235-4430-b536-383131316462/Screenshot_2025-12-0.png" alt="" loading="lazy">
           <span>Открыть документ 4</span>
+        </a>
+        <a class="csl-doc" href="trademark-certificate-1180211.png" target="_blank" rel="noopener">
+          <img src="trademark-certificate-1180211.png" alt="" loading="lazy">
+          <span>Свидетельство на товарный знак № 1180211</span>
         </a>
       </div>
     </div>
@@ -452,7 +427,7 @@
         !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 
     const targets = page.querySelectorAll([
-      '.csl-section :is(.csl-title, .csl-product, .csl-card, .csl-flow, .csl-write, .csl-partners, .csl-doc)',
+      '.csl-section :is(.csl-title, .csl-product, .csl-card, .csl-flow, .csl-write, .csl-doc)',
       '#katalog .csl-actions',
       '#proizvodstvo .csl-about > img',
       '#faq :is(h2, details)',
